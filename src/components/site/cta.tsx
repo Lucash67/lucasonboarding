@@ -4,7 +4,7 @@ import { Reveal, RollText } from "@/components/site/motion";
 
 const SOCIALS = [
   { label: "GitHub", href: "https://github.com/Lucash67", Icon: Github },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/lucas-henrique-a67970380", Icon: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/lucas-campos-de-matos-a67970380", Icon: Linkedin },
   { label: "Instagram", href: "https://instagram.com/lucash.ia", Icon: Instagram },
 ];
 
