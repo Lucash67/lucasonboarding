@@ -187,7 +187,9 @@ export function MotionReel() {
 
         <div className="desk-main">
           <div className="desk-info">
-            <div className="desk-k">0{active + 1} / 03</div>
+            <div className="desk-k">
+              {m.kicker} · 0{active + 1} / 03
+            </div>
             <h3>{m.items[active]!.title}</h3>
             <p>{m.items[active]!.meta}</p>
             <button type="button" className="desk-snd" onClick={() => setSound((s) => !s)} aria-pressed={sound}>

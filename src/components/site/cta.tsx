@@ -36,6 +36,9 @@ export function FinalCta() {
               <RollText>{c.button}</RollText>
             </a>
         </Reveal>
+        <Reveal delay={0.35}>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{c.note}</p>
+        </Reveal>
       </div>
       <footer className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t px-[var(--pad)] py-6 text-sm text-muted-foreground">
         <span>{c.copy}</span>

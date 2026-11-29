@@ -240,9 +240,9 @@ button:hover .roll > span {
 .film-s2 { background: #f2ede4; color: #0b0a09; z-index: 2; clip-path: circle(0px at 68% 55%); }
 .film-s3 { background: #c4553a; color: #f2ede4; z-index: 3; clip-path: circle(0px at 68% 55%); }
 
-.film-cap { position: absolute; z-index: 5; left: var(--pad); top: 84px; display: flex; align-items: center; gap: 12px; }
-.film-pill { font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; opacity: 0.8; white-space: nowrap; }
-.film-cap b { font-weight: 400; letter-spacing: -0.02em; font-size: clamp(16px, 1.6vw, 24px); opacity: 0.85; }
+.film-cap { position: absolute; z-index: 5; left: var(--pad); top: 84px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.film-pill { font: 500 13px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+.film-cap b { font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(22px, 2.5vw, 38px); }
 .film-txt { position: relative; z-index: 8; min-width: 0; }
 .film-kick { font: 500 12px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
 .film-txt h3 { font-weight: 400; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(46px, min(7vw, 12svh), 112px); margin: 14px 0 18px; }
@@ -296,9 +296,10 @@ button:hover .roll > span {
 
 /* celular / telas estreitas: texto em cima, visual embaixo, tudo contido */
 @media (max-width: 900px) {
-  .film-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: 8px; padding: 128px var(--pad) 58px; }
-  .film-cap { top: 76px; }
-  .film-cap b { display: none; }
+  .film-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; gap: 8px; padding: 150px var(--pad) 58px; }
+  .film-cap { top: 74px; gap: 8px; }
+  .film-pill { font-size: 11px; padding: 6px 13px; }
+  .film-cap b { font-size: clamp(19px, 5.6vw, 27px); }
   .film-txt h3 { font-size: clamp(36px, min(11vw, 7.5svh), 64px); margin: 8px 0 10px; }
   .film-txt p { max-width: none; font-size: 15px; }
   .film-btn { margin-top: 16px; padding: 12px 22px; font-size: 14px; }
@@ -338,9 +339,9 @@ button:hover .roll > span {
 .desk-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 84px var(--pad) 22px; gap: 14px; --glow: #2f5bff; }
 .desk-glow { position: absolute; inset: -20%; z-index: 0; background: radial-gradient(40% 46% at 62% 50%, var(--glow), transparent 70%); opacity: 0.38; transition: background 0.8s ease; pointer-events: none; }
 .desk-fade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to bottom, #0b0a09, transparent 22%, transparent 70%, #0b0a09); pointer-events: none; }
-.desk-cap { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; }
-.desk-pill { font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; opacity: 0.85; white-space: nowrap; }
-.desk-cap b { font-weight: 400; letter-spacing: -0.02em; font-size: clamp(16px, 1.6vw, 24px); opacity: 0.85; }
+.desk-cap { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.desk-pill { font: 500 13px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+.desk-cap b { font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(22px, 2.5vw, 38px); }
 .desk-main { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(260px, 0.8fr) 1.2fr; gap: 3vw; align-items: center; min-height: 0; }
 .desk-k { font: 500 12px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
 .desk-info h3 { font-weight: 400; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(44px, min(7vw, 12svh), 108px); margin: 12px 0 14px; }
@@ -389,7 +390,9 @@ button:hover .roll > span {
 
 @media (max-width: 900px) {
   .desk-stage { padding: 76px var(--pad) 14px; gap: 10px; }
-  .desk-cap b { display: none; }
+  .desk-pill { font-size: 11px; padding: 6px 13px; }
+  .desk-cap { gap: 8px; }
+  .desk-cap b { font-size: clamp(19px, 5.6vw, 27px); }
   .desk-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
   .desk-info { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 12px; }
   .desk-k { grid-column: 1 / -1; }

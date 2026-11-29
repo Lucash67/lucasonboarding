@@ -31,12 +31,13 @@ type SiteCopy = {
     pill: string;
     h2: string;
     lead: string;
+    kicker: string;
     word: string;
     sound: string;
     muted: string;
     items: { title: string; meta: string }[];
   };
-  cta: { kicker: string; h2: string; lead: string; button: string; top: string; copy: string; chat: { file: string; spec: string; exporting: string; done: string; online: string; placeholder: string; msg: string; reply: string; time: string } };
+  cta: { kicker: string; h2: string; lead: string; button: string; note: string; top: string; copy: string; chat: { file: string; spec: string; exporting: string; done: string; online: string; placeholder: string; msg: string; reply: string; time: string } };
 };
 
 type Dict = {
@@ -160,7 +161,7 @@ export const copy: Record<Lang, Dict> = {
         w1: "comum",
         w2: "incomum",
         hint: "Role",
-        lead: "Eu crio sites e vídeos que elevam a primeira impressão da sua marca.",
+        lead: "Em poucos segundos, o visitante decide se fica ou vai embora. Eu desenho esses segundos.",
         cta: "Começar um projeto",
         secondary: "Ver projetos",
       },
@@ -175,18 +176,19 @@ export const copy: Record<Lang, Dict> = {
         ],
       },
       showcase: {
-        pill: "Projetos",
+        pill: "Projetos selecionados",
         h2: "Cada projeto, uma identidade.",
-        lead: "Alguns dos projetos que desenhei: de produto em 3D a profissional autônomo e restaurante. Clique para ver ao vivo, sem sair daqui.",
+        lead: "Projetos que criei do zero, de um produto em 3D a uma plataforma de tecnologia. Clique para ver ao vivo, sem sair daqui.",
         live: "Ver ao vivo",
         concept: "Projeto-conceito",
         soon: "Em breve ao vivo",
         personal: "Projeto pessoal",
       },
       motion: {
-        pill: "Motion design",
-        h2: "Movimento que segura o olhar.",
+        pill: "Projetos de motion design",
+        h2: "Três vídeos meus, do roteiro à animação.",
         lead: "Vídeos de produto e de marca, do roteiro à animação. Três trabalhos meus.",
+        kicker: "Projeto de motion",
         word: "MOTION",
         sound: "Ativar som",
         muted: "Silenciar",
@@ -200,7 +202,8 @@ export const copy: Record<Lang, Dict> = {
         kicker: "Vamos conversar?",
         h2: "O resto eu resolvo.",
         lead: "Me conta o seu negócio, o que você quer vender e o prazo. Eu volto com uma ideia e uma proposta.",
-        button: "Começar um projeto",
+        button: "Pedir meu orçamento",
+        note: "Resposta direto no WhatsApp",
         top: "Voltar ao topo",
         copy: "© 2026 Lucas Henrique",
         chat: {
@@ -454,7 +457,7 @@ export const copy: Record<Lang, Dict> = {
         w1: "ordinary",
         w2: "extraordinary",
         hint: "Scroll",
-        lead: "I build sites and videos that raise the first impression of your brand.",
+        lead: "In a few seconds, a visitor decides whether to stay or leave. I design those seconds.",
         cta: "Start a project",
         secondary: "See projects",
       },
@@ -469,18 +472,19 @@ export const copy: Record<Lang, Dict> = {
         ],
       },
       showcase: {
-        pill: "Projects",
+        pill: "Selected projects",
         h2: "Every project, its own identity.",
-        lead: "Some of the projects I designed: from a 3D product to a solo professional and a restaurant. Click to see them live, without leaving here.",
+        lead: "Projects I built from scratch, from a 3D product to a tech platform. Click to see them live, without leaving here.",
         live: "See live",
         concept: "Concept project",
         soon: "Live soon",
         personal: "Personal project",
       },
       motion: {
-        pill: "Motion design",
-        h2: "Motion that holds the eye.",
+        pill: "Motion design projects",
+        h2: "Three of my videos, from script to animation.",
         lead: "Product and brand videos, from script to animation. Three pieces of mine.",
+        kicker: "Motion project",
         word: "MOTION",
         sound: "Turn sound on",
         muted: "Mute",
@@ -494,7 +498,8 @@ export const copy: Record<Lang, Dict> = {
         kicker: "Let's talk?",
         h2: "I'll handle the rest.",
         lead: "Tell me about your business, what you want to sell and the deadline. I'll come back with an idea and a proposal.",
-        button: "Start a project",
+        button: "Request my quote",
+        note: "Reply straight on WhatsApp",
         top: "Back to top",
         copy: "© 2026 Lucas Henrique",
         chat: {

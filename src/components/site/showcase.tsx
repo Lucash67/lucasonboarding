@@ -18,7 +18,7 @@ export function Showcase({ onOpen }: { onOpen: (p: Project) => void }) {
         <div className="grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
           <div>
             <Reveal>
-              <span className="inline-block rounded-full border bg-secondary/50 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em]">{s.pill}</span>
+              <span className="inline-block rounded-full border bg-secondary/50 px-5 py-2 font-mono text-[12px] uppercase tracking-[0.14em]">{s.pill}</span>
             </Reveal>
             <h2 className="mt-5 max-w-3xl text-[clamp(34px,4.6vw,72px)] font-normal leading-[1.02] tracking-[-0.035em]">
               <Reveal delay={0.05} y={24}>{s.h2}</Reveal>
