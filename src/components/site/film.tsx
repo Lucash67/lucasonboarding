@@ -5,7 +5,9 @@ import { bySlug } from "@/lib/projects";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
-const STACK = ["muell", "g-steel", "terus-tec", "malu-nutri", "arthur-anadon"];
+// Pilha da cena 2 (de baixo para cima): Arthur, Malu Nutri, Grupo Atlas (LP do Samuel), LILAS e Makani no topo.
+// Nenhum site daqui aparece em "Cada projeto, uma identidade".
+const STACK = ["/covers/arthur-anadon.webp", "/covers/malu-nutri.webp", "/covers/grupo-atlas.webp", "/covers/lilas.webp", "/covers/makani.webp"];
 const FRAMES = Array.from({ length: 12 }, (_, i) => `/motion/frames/f_${String(i + 1).padStart(2, "0")}.jpg`);
 type Els = {
   video: HTMLElement | null;
@@ -234,9 +236,9 @@ export function Film() {
           {text(1)}
           <div className="film-vis">
             <div className="film-pbox" ref={set("stack")}>
-              {STACK.map((slug, i) => (
-                <div key={slug} ref={setIn("planes", i)} className="film-plane">
-                  <img src={bySlug(slug).cover} alt="" loading="lazy" />
+              {STACK.map((cover, i) => (
+                <div key={cover} ref={setIn("planes", i)} className="film-plane">
+                  <img src={cover} alt="" loading="lazy" />
                 </div>
               ))}
               {[
