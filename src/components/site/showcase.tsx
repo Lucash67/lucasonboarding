@@ -3,7 +3,7 @@ import { useI18n } from "@/components/site/i18n";
 import { Reveal } from "@/components/site/motion";
 import { bySlug, type Project } from "@/lib/projects";
 
-const ORDER = ["g-steel", "clarissa", "muell", "shari"];
+const ORDER = ["g-steel", "clarissa", "muell", "terus-tec"];
 
 /**
  * Quarta seção (ref: "Projetos", da Profitize): cada projeto num contêiner grande,
@@ -59,7 +59,6 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (p: Proj
           </div>
           {live ? (
             <div className="flex items-center gap-3">
-              {p.slug === "shari" && <span className="rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{s.personal}</span>}
               <button onClick={open} className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/90 transition hover:text-foreground">
                 {s.live} <ArrowUpRight size={15} />
               </button>

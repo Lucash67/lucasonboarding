@@ -369,13 +369,6 @@ export const copy: Record<Lang, Dict> = {
         result: "O pedido de orçamento já chega com a ideia da tattoo.",
         tags: ["Profissional autônomo", "Portfólio"],
       },
-      shari: {
-        niche: "Restaurante · projeto pessoal",
-        problem: "Balcão, rodízio e delivery disputando a atenção na mesma página.",
-        solution: "Uma página-cartaz: cores que mudam por horário, cardápio em movimento e reserva em destaque.",
-        result: "O visitante entende as três formas de comer e escolhe a sua.",
-        tags: ["Restaurante", "Movimento"],
-      },
       "malu-nutri": {
         niche: "Nutrição",
         problem: "Marca pessoal dispersa entre rotina, cupons e parcerias — o seguidor não sabia o que fazer.",
@@ -669,13 +662,6 @@ export const copy: Record<Lang, Dict> = {
         solution: "Work up front, the process explained and a quote one click away.",
         result: "The quote request already arrives with the tattoo idea.",
         tags: ["Solo professional", "Portfolio"],
-      },
-      shari: {
-        niche: "Restaurant · personal project",
-        problem: "Counter, all-you-can-eat and delivery fighting for attention on one page.",
-        solution: "A poster-style page: colors that change by time of day, a moving menu and booking up front.",
-        result: "The visitor grasps the three ways to eat and picks theirs.",
-        tags: ["Restaurant", "Motion"],
       },
       "malu-nutri": {
         niche: "Nutrition",

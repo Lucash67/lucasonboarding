@@ -5,7 +5,7 @@ import { bySlug } from "@/lib/projects";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
-const STACK = ["muell", "g-steel", "clarissa", "shari", "grupo-atlas"];
+const STACK = ["muell", "g-steel", "terus-tec", "malu-nutri", "arthur-anadon"];
 const FRAMES = Array.from({ length: 12 }, (_, i) => `/motion/frames/f_${String(i + 1).padStart(2, "0")}.jpg`);
 type Els = {
   video: HTMLElement | null;
