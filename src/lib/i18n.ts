@@ -178,7 +178,7 @@ export const copy: Record<Lang, Dict> = {
       showcase: {
         pill: "Projetos selecionados",
         h2: "Cada projeto, uma identidade.",
-        lead: "Projetos que criei do zero, de um produto em 3D a uma plataforma de tecnologia. Clique para ver ao vivo, sem sair daqui.",
+        lead: "Projetos que criei do zero, de um produto em 3D ao delivery do meu próprio negócio. Clique para ver ao vivo, sem sair daqui.",
         live: "Ver ao vivo",
         concept: "Projeto-conceito",
         soon: "Em breve ao vivo",
@@ -186,13 +186,14 @@ export const copy: Record<Lang, Dict> = {
       },
       motion: {
         pill: "Projetos de motion design",
-        h2: "Três vídeos meus, do roteiro à animação.",
-        lead: "Vídeos de produto e de marca, do roteiro à animação. Três trabalhos meus.",
+        h2: "Vídeos que fazem o dedo parar de rolar.",
+        lead: "Do roteiro à animação: vídeos de produto e de marca feitos para prender nos primeiros segundos e levar ao próximo passo.",
         kicker: "Projeto de motion",
         word: "MOTION",
         sound: "Ativar som",
         muted: "Silenciar",
         items: [
+          { title: "Salgados do Lucas", meta: "Lançamento · 38 s · 9:16" },
           { title: "Terus", meta: "Apresentação · 30 s · 9:16" },
           { title: "Converto", meta: "Prévia de apresentação · 1 min · 9:16" },
           { title: "Meu Reels", meta: "Apresentação · 52 s · 9:16" },
@@ -414,6 +415,13 @@ export const copy: Record<Lang, Dict> = {
         result: "Complexidade vira clareza comercial.",
         tags: ["Institucional", "Demo"],
       },
+      salgados: {
+        niche: "Delivery de salgados · meu negócio",
+        problem: "Pedido pelo WhatsApp virava conversa longa: sabor, quantidade, onde entregar e a que horas.",
+        solution: "Cardápio com preço único, carrinho e um pedido que já chega pronto no WhatsApp.",
+        result: "Quem está com fome pede em um minuto, entre uma aula e outra.",
+        tags: ["Meu negócio", "Delivery"],
+      },
       champions: {
         niche: "Educação",
         problem: "Cursos e método escondiam a ação mais importante: a aula experimental.",
@@ -474,7 +482,7 @@ export const copy: Record<Lang, Dict> = {
       showcase: {
         pill: "Selected projects",
         h2: "Every project, its own identity.",
-        lead: "Projects I built from scratch, from a 3D product to a tech platform. Click to see them live, without leaving here.",
+        lead: "Projects I built from scratch, from a 3D product to the delivery site of my own business. Click to see them live, without leaving here.",
         live: "See live",
         concept: "Concept project",
         soon: "Live soon",
@@ -482,13 +490,14 @@ export const copy: Record<Lang, Dict> = {
       },
       motion: {
         pill: "Motion design projects",
-        h2: "Three of my videos, from script to animation.",
-        lead: "Product and brand videos, from script to animation. Three pieces of mine.",
+        h2: "Videos that stop the scroll.",
+        lead: "From script to animation: product and brand videos made to hook in the first seconds and lead to the next step.",
         kicker: "Motion project",
         word: "MOTION",
         sound: "Turn sound on",
         muted: "Mute",
         items: [
+          { title: "Salgados do Lucas", meta: "Launch · 38 s · 9:16" },
           { title: "Terus", meta: "Presentation · 30 s · 9:16" },
           { title: "Converto", meta: "Presentation preview · 1 min · 9:16" },
           { title: "My Reels", meta: "Presentation · 52 s · 9:16" },
@@ -709,6 +718,13 @@ export const copy: Record<Lang, Dict> = {
         solution: "Pitch, modules and proof in a logical sequence up to the demo ask.",
         result: "Complexity becomes commercial clarity.",
         tags: ["Institutional", "Demo"],
+      },
+      salgados: {
+        niche: "Snack delivery · my own business",
+        problem: "WhatsApp orders turned into long chats: flavor, quantity, where to deliver and when.",
+        solution: "A single-price menu, a cart and an order that lands on WhatsApp ready to go.",
+        result: "Hungry customers order in one minute, between classes.",
+        tags: ["My business", "Delivery"],
       },
       champions: {
         niche: "Education",

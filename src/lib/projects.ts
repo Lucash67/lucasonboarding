@@ -133,6 +133,18 @@ export const projects: Project[] = [
     tags: ["SaaS", "Demo"],
   },
   {
+    slug: "salgados",
+    name: "Salgados do Lucas",
+    category: "Empresa",
+    niche: "Delivery de salgados · meu negócio",
+    cover: "/covers/salgados.webp",
+    url: "https://salgadosdolucas.vercel.app/",
+    problem: "Pedido pelo WhatsApp virava conversa longa: sabor, quantidade, onde entregar e a que horas.",
+    solution: "Cardápio com preço único, carrinho e um pedido que já chega pronto no WhatsApp.",
+    result: "Quem está com fome pede em um minuto, entre uma aula e outra.",
+    tags: ["Meu negócio", "Delivery"],
+  },
+  {
     slug: "champions",
     name: "Champions Idiomas",
     category: "Empresa",

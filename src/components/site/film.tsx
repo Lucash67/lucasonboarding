@@ -5,10 +5,11 @@ import { bySlug } from "@/lib/projects";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t), 3);
 
-// Pilha da cena 2 (de baixo para cima): Arthur, Malu Nutri, Grupo Atlas (LP do Samuel), LILAS e Makani no topo.
+// Pilha da cena 2 (de baixo para cima): Arthur, Malu Nutri, Grupo Atlas (LP do Samuel), Makani e Salgados do Lucas no topo.
 // Nenhum site daqui aparece em "Cada projeto, uma identidade".
-const STACK = ["/covers/arthur-anadon.webp", "/covers/malu-nutri.webp", "/covers/grupo-atlas.webp", "/covers/lilas.webp", "/covers/makani.webp"];
-const FRAMES = Array.from({ length: 12 }, (_, i) => `/motion/frames/f_${String(i + 1).padStart(2, "0")}.jpg`);
+const STACK = ["/covers/arthur-anadon.webp", "/covers/malu-nutri.webp", "/covers/grupo-atlas.webp", "/covers/makani.webp", "/covers/salgados.webp"];
+const REELS = "/motion/reels.mp4";
+const FRAMES =Array.from({ length: 12 }, (_, i) => `/motion/frames/f_${String(i + 1).padStart(2, "0")}.jpg`);
 type Els = {
   video: HTMLElement | null;
   tc: HTMLElement | null;
@@ -52,6 +53,24 @@ export function Film() {
     const video = E.video as HTMLVideoElement | null;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let playing = false;
+    // O Reels também toca na seção de motion. Para os dois players não disputarem o mesmo arquivo
+    // (no celular isso pode deixar o vídeo de lá preso na capa), este só carrega o vídeo perto da
+    // cena 3 e o solta de novo quando a seção sai da tela.
+    let loaded = false;
+    const load = () => {
+      if (!video || loaded) return;
+      loaded = true;
+      video.src = REELS;
+      video.load();
+    };
+    const unload = () => {
+      if (!video || !loaded) return;
+      loaded = false;
+      playing = false;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
     // larguras medidas uma vez (e no resize), para não forçar reflow a cada quadro da rolagem
     const dims = { ww: 600, w: 400 };
     const measure = () => {
@@ -113,7 +132,11 @@ export function Film() {
 
     if (reduce) {
       draw(1, 1, 1, 1, innerWidth < 900);
-      if (video) video.controls = true;
+      if (video) {
+        video.preload = "none";
+        video.src = REELS;
+        video.controls = true;
+      }
       return () => video?.removeEventListener("timeupdate", onTime);
     }
 
@@ -132,6 +155,8 @@ export function Film() {
 
       const inView = r.top < vh && r.bottom > 0;
       const want = inView && p > 0.6;
+      if (inView && p > 0.45) load();
+      else if (!inView) unload();
       if (video && want && !playing) {
         playing = true;
         void video.play().catch(() => undefined);
@@ -164,6 +189,7 @@ export function Film() {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onResize);
       video?.removeEventListener("timeupdate", onTime);
+      unload();
     };
   }, [s.cards]);
 
@@ -274,7 +300,7 @@ export function Film() {
             </div>
             <div className="film-playhead" />
             <div className="film-phone">
-              <video ref={set("video")} src="/motion/reels.mp4" poster="/motion/reels.jpg" muted loop playsInline preload="metadata" aria-label="Reels" />
+              <video ref={set("video")} poster="/motion/reels.jpg" muted loop playsInline preload="auto" aria-label="Reels" />
             </div>
             <div className="film-tc" ref={set("tc")}>
               00:00 / 00:52

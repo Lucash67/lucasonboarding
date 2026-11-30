@@ -335,7 +335,7 @@ button:hover .roll > span {
 }
 
 /* ---------- Seção de vídeos: mesa de edição (#motion) ---------- */
-.desk-seq { position: relative; z-index: 17; margin-top: -100svh; height: 420svh; background: #0b0a09; color: #f2ede4; border-radius: 32px 32px 0 0; overflow: clip; box-shadow: 0 -40px 80px -20px rgb(0 0 0 / 0.8); }
+.desk-seq { position: relative; z-index: 17; margin-top: -100svh; height: 530svh; background: #0b0a09; color: #f2ede4; border-radius: 32px 32px 0 0; overflow: clip; box-shadow: 0 -40px 80px -20px rgb(0 0 0 / 0.8); }
 .desk-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 84px var(--pad) 22px; gap: 14px; --glow: #2f5bff; }
 .desk-glow { position: absolute; inset: -20%; z-index: 0; background: radial-gradient(40% 46% at 62% 50%, var(--glow), transparent 70%); opacity: 0.38; transition: background 0.8s ease; pointer-events: none; }
 .desk-fade { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to bottom, #0b0a09, transparent 22%, transparent 70%, #0b0a09); pointer-events: none; }

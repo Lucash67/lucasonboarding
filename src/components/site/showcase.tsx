@@ -3,7 +3,7 @@ import { useI18n } from "@/components/site/i18n";
 import { Reveal } from "@/components/site/motion";
 import { bySlug, type Project } from "@/lib/projects";
 
-const ORDER = ["g-steel", "clarissa", "muell", "terus-tec"];
+const ORDER = ["g-steel", "clarissa", "muell", "salgados"];
 
 /**
  * Quarta seção (ref: "Projetos", da Profitize): cada projeto num contêiner grande,

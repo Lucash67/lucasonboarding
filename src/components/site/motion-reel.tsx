@@ -5,19 +5,22 @@ import { useI18n } from "@/components/site/i18n";
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 const CLIPS = [
+  { id: "salgados", src: "/motion/salgados.mp4", poster: "/motion/salgados.jpg", glow: "#ff6a1a", start: 0, end: 0 },
   { id: "terus", src: "/motion/terus.mp4", poster: "/motion/terus.jpg", glow: "#2f5bff", start: 0, end: 0 },
   // Converto: só o trecho da colisão da logo (corte da logo, as metades se afastando e voltando, a batida e o nome)
   { id: "converto", src: "/motion/converto.mp4", poster: "/motion/converto.jpg", glow: "#f5d600", start: 10.2, end: 15.5 },
   { id: "reels", src: "/motion/reels.mp4", poster: "/motion/reels.jpg", glow: "#8a6cff", start: 0, end: 0 },
 ] as const;
-const TOTAL = 149; // soma dos 3 vídeos em segundos (só para o timecode de ambiente)
+const N = CLIPS.length;
+const TOTAL = 187; // soma dos vídeos em segundos (só para o timecode de ambiente)
+const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Seção de vídeos como "mesa de edição": monitor vertical no centro e linha do tempo embaixo.
  * A agulha anda com o scroll e "corta" de um clipe para o outro; clicar num clipe leva até ele.
  * Cada vídeo tem uma capa com a cena mais chamativa e um botão de play sempre visível quando parado.
  * Só o clipe ativo toca (mudo, em loop); o som é ligado por clique. Com "reduzir movimento",
- * a seção vira uma pilha de três vídeos com controles nativos.
+ * a seção vira uma pilha com todos os vídeos com controles nativos.
  */
 export function MotionReel() {
   const { t } = useI18n();
@@ -77,7 +80,7 @@ export function MotionReel() {
       const p = clamp(-r.top / (r.height - vh));
       const inView = r.top < vh && r.bottom > 0;
       if (ph.current) ph.current.style.left = `${(p * 100).toFixed(2)}%`;
-      const i = Math.min(2, Math.floor(p * 3 * 0.9999));
+      const i = Math.min(N - 1, Math.floor(p * N * 0.9999));
       if (inView) {
         const changed = i !== activeRef.current || !started;
         started = true;
@@ -86,7 +89,7 @@ export function MotionReel() {
         started = false;
         vids.current.forEach((v) => v?.pause());
       }
-      const local = p * 3 - i;
+      const local = p * N - i;
       if (mon.current) mon.current.style.transform = `rotateY(${(8 - 16 * local).toFixed(2)}deg) rotateX(${(2 - 4 * local).toFixed(2)}deg)`;
       const tot = p * TOTAL;
       const pad = (n: number) => String(n).padStart(2, "0");
@@ -141,7 +144,7 @@ export function MotionReel() {
   const goTo = (i: number) => {
     const el = seq.current!;
     const top = el.getBoundingClientRect().top + scrollY;
-    window.scrollTo({ top: top + ((i + 0.5) / 3) * (el.offsetHeight - innerHeight), behavior: "smooth" });
+    window.scrollTo({ top: top + ((i + 0.5) / N) * (el.offsetHeight - innerHeight), behavior: "smooth" });
   };
 
   const toggle = () => {
@@ -188,7 +191,7 @@ export function MotionReel() {
         <div className="desk-main">
           <div className="desk-info">
             <div className="desk-k">
-              {m.kicker} · 0{active + 1} / 03
+              {m.kicker} · {pad2(active + 1)} / {pad2(N)}
             </div>
             <h3>{m.items[active]!.title}</h3>
             <p>{m.items[active]!.meta}</p>
@@ -265,7 +268,7 @@ export function MotionReel() {
             </div>
             <div className="desk-track desk-a">
               <span className="desk-lab">A1</span>
-              {[1, 2, 3].map((s) => (
+              {CLIPS.map((_, s) => (
                 <div key={s} className="desk-wave">
                   {Array.from({ length: 40 }).map((_, k) => (
                     <i key={k} style={{ height: `${Math.round(18 + Math.abs(Math.sin(k * 0.7 + s) * Math.cos(k * 0.23 + s * 2)) * 70)}%` }} />
@@ -275,7 +278,7 @@ export function MotionReel() {
             </div>
             <div className="desk-track desk-fx">
               <span className="desk-lab">FX</span>
-              {[5, 7, 6].map((n, g) => (
+              {[6, 5, 7, 6].map((n, g) => (
                 <div key={g} className="desk-fxs">
                   {Array.from({ length: n }).map((_, k) => (
                     <b key={k} style={{ left: `${((k + 1) / (n + 1)) * 100}%` }} />
